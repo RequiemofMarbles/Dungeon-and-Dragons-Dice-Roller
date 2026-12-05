@@ -4,12 +4,22 @@
 #include <cstdlib>
 #include <ctime>
 
+#include "DnDFunctions.h"
+
 int main()
 {
+	//Variables
+	srand(time(0));
+	std::vector<std::string> RollHistory;
+
+	MainMenu();
+
+
 	srand(time(0));
 	int choice = 0;
 	std::vector<std::string> history;
 
+	// Main Menu
 	while (choice != 10)
 	{
 		std::cout << "Welcome To Dungeons and Dragons Dice Roller!" << std::endl;
@@ -30,16 +40,22 @@ int main()
 		int modifier = 0;
 		int total = 0;
 
+		// Options 1 - 7
 		if (choice >= 1 && choice <= 7)
 		{
 			std::cout << "How many dice do you need to roll? ";
 			std::cin >> numDice;
 			std::cout << "Enter any modifier you need (ie: enter 0 for none, or a negative like -12): ";
 			std::cin >> modifier;
+
+			//asks for num of dice and their modifier
 		}
+
+		//Dice Calculation for each dice type:
 
 		int result = 0;
 
+		//D20
 		if (choice == 1)
 		{
 			int rollType = 1;
@@ -136,6 +152,8 @@ int main()
 				history.erase(history.begin());
 			}
 		}
+
+		//D12
 		else if (choice == 2)
 		{
 			for (int i = 0; i < numDice; i++)
@@ -154,6 +172,8 @@ int main()
 				history.erase(history.begin());
 			}
 		}
+
+		//D10
 		else if (choice == 3)
 		{
 			for (int i = 0; i < numDice; i++)
@@ -172,6 +192,8 @@ int main()
 				history.erase(history.begin());
 			}
 		}
+
+		//D8
 		else if (choice == 4)
 		{
 			for (int i = 0; i < numDice; i++)
@@ -190,6 +212,8 @@ int main()
 				history.erase(history.begin());
 			}
 		}
+
+		//D6
 		else if (choice == 5)
 		{
 			for (int i = 0; i < numDice; i++)
@@ -208,6 +232,8 @@ int main()
 				history.erase(history.begin());
 			}
 		}
+
+		//D4
 		else if (choice == 6)
 		{
 			for (int i = 0; i < numDice; i++)
@@ -226,6 +252,8 @@ int main()
 				history.erase(history.begin());
 			}
 		}
+
+		//D100
 		else if (choice == 7)
 		{
 			result = rand() % 11 * 10;
@@ -237,6 +265,8 @@ int main()
 					history.erase(history.begin());
 				}
 		}
+
+		//CharecterRoll
 		else if (choice == 8)
 		{
 			std::cout << "\n +++ Rolling New Character Stats +++" << std::endl;
@@ -269,6 +299,8 @@ int main()
 				std::cout << " ] (Dropped " << lowestRoll << ") -> Total: " << finalStat << std::endl;
 			}
 		}
+
+		//History
 		else if (choice == 9)
 		{
 			std::cout << "\n +++ Roll History +++" << std::endl;
@@ -284,6 +316,8 @@ int main()
 				}
 			}
 		}
+
+		//Exit
 		else if (choice == 10)
 		{
 			std::cout << "You decided to exit and use real life dice :( " << std::endl;
@@ -293,6 +327,7 @@ int main()
 			std::cout << "Maybe a typo? Try not doing that." << std::endl;
 		}
 	}
+	
 
 return 0;
 }
